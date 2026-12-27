@@ -14,7 +14,8 @@ rules = "To answer a question about U.S. nuclear (NRC) regulations:\n" + rules.r
 server = MCPServer("nrc", instructions=rules)
 
 
-@server.tool(structured_output=False)  # plain text once, not repeated as JSON
+# Plain text once, not repeated as JSON. alwaysLoad: Claude Code sees the tool's inputs from the start
+@server.tool(structured_output=False, meta={"anthropic/alwaysLoad": True})
 def search_regulations(question: str) -> str:
     """Search the text of 10 CFR Parts 20 (radiation protection), 50 (reactor licensing) and 52 (combined
     licenses, early site permits, design certifications). Returns the 8 best passages, each paragraph with
