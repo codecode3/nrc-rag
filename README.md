@@ -13,9 +13,11 @@ It is a small retrieval-augmented generation (RAG) prototype over the public tex
 1. **Fetch:** downloads the current text from the eCFR API and records its date.
 2. **Index:** splits 280 sections and appendices into passages. Each paragraph in a section keeps its full citation, such as `10 CFR 50.46(b)(1)`. Appendices are cited as a whole.
 3. **Search:** compares the question with every passage using a small local embedding model (`bge-small-en-v1.5`). If the question names a section, such as 50.46, it uses BM25 keyword search instead, because embeddings can't tell section numbers apart.
-4. **Answer:** `CLAUDE.md` tells Claude Code to run the search, answer only from the returned text, cite every claim, and say "not found" rather than guess.
+4. **Answer:** `CLAUDE.md` tells Claude Code to rephrase the question in regulatory terms, run the search, answer only from the returned text, cite every claim, and say "not found" rather than guess.
 
 ## Results
+
+### Search
 
 How often the passage holding the answer is in the top 8 results:
 
@@ -25,8 +27,28 @@ How often the passage holding the answer is in the top 8 results:
 | 15 held out, run once at the end | 5 | **9** |
 
 - Merging the keyword and embedding rankings with equal weight (reciprocal rank fusion) found 16 of 26, less than embeddings alone, so the two are not merged.
-- These numbers measure search only. The accuracy of the final answers hasn't been measured yet.
-- Measured on the regulation text dated 2026-12-22.
+- These numbers use each question exactly as written.
+
+### Answers
+
+All 45 test questions were then put to Claude Code (Claude Sonnet 5.6, low effort), each in a fresh session that could run only the search command. It rephrases each question in regulatory terms and can search again. 41 questions are answered in the indexed parts and 4 are not.
+
+| Check | Result |
+| --- | --- |
+| Main answer correct | 45 of 45 |
+| Expected passage retrieved | 41 of 41 |
+| Right section cited | 41 of 41 |
+| "Not found" for the 4 questions outside these parts | 4 of 4 |
+| Nothing added from outside the retrieved text | 42 of 45 |
+
+[answers.md](answers.md) has every answer, its searches and the three slips. How to read these numbers:
+
+- Claude Opus 5.6 wrote the questions and scored the answers against the regulation text. No nuclear expert has reviewed them, and minor details in the longer answers were not all checked.
+- Each question was run once. Three of them were also used to adjust the answer rules in `CLAUDE.md`.
+- Sonnet probably knows these regulations from training, which helps it choose search terms. Another model may do worse.
+- Each question has one clear answer. Vague questions, or ones that combine several sections, were not tested.
+
+All results use the regulation text dated 2026-12-22.
 
 ## Run it
 
@@ -52,7 +74,7 @@ For full answers, open Claude Code in this folder and ask a question. To rerun t
 ## Limits
 
 - It covers only Parts 20, 50 and 52. Regulatory guides, NUREGs and other parts are not indexed.
-- Search still misses 12 of the 41 test questions. Claude can reword and search again, which these results don't count.
+- Without Claude's rephrasing, search misses 12 of the 41 test questions.
 - The web demo is a recording of real search results with an illustrative interface, not a live search.
 
 This is a personal project. It is not affiliated with the NRC, and its answers are not official guidance.
