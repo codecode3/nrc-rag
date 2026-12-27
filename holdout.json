@@ -1,0 +1,17 @@
+[
+ {"q": "How quickly do we have to check an incoming package for radiation?", "cites": ["10 CFR 20.1906"], "evidence": "not later than 3 hours"},
+ {"q": "How do you keep people from wandering into dangerous radiation areas?", "cites": ["10 CFR 20.1601"], "evidence": "Entryways that are locked"},
+ {"q": "How often do we have to review our radiation safety program?", "cites": ["10 CFR 20.1101"], "evidence": "(at least annually)"},
+ {"q": "Can I get fired for reporting a safety problem?", "cites": ["10 CFR 50.7", "10 CFR 52.5"], "evidence": "for engaging in certain protected activities is prohibited"},
+ {"q": "How many years does an owner have to finish taking apart a shut down plant?", "cites": ["10 CFR 50.82", "10 CFR 52.110"], "evidence": "completed within 60 years"},
+ {"q": "How often does the plant's safety report need to be updated?", "cites": ["10 CFR 50.71"], "evidence": "does not exceed 24 months"},
+ {"q": "What backup is needed in case the reactor doesn't shut down automatically?", "cites": ["10 CFR 50.62"], "evidence": "diverse from the reactor trip system"},
+ {"q": "Do we have to track how well our equipment is holding up?", "cites": ["10 CFR 50.65"], "evidence": "shall monitor the performance or condition"},
+ {"q": "At what temperature is a reactor vessel considered too brittle?", "cites": ["10 CFR 50.61"], "evidence": "270 °F for plates"},
+ {"q": "How long before loading fuel does staff training have to be in place?", "cites": ["10 CFR 50.120"], "evidence": "18 months prior to fuel load"},
+ {"q": "Can we start building before we have a license?", "cites": ["10 CFR 50.10"], "evidence": "No person may begin the construction"},
+ {"q": "How long can a factory keep its license to build reactors?", "cites": ["10 CFR 52.173"], "evidence": "not less than 5, nor more than 15 years"},
+ {"q": "Does everything we tell the NRC have to be true?", "cites": ["10 CFR 50.9", "10 CFR 52.6"], "evidence": "complete and accurate in all material respects"},
+ {"q": "Can we sell our plant to another company?", "cites": ["10 CFR 50.80"], "evidence": "transferred, assigned, or in any manner disposed of"},
+ {"q": "How do plants watch for hydrogen building up after an accident?", "cites": ["10 CFR 50.44"], "evidence": "monitoring hydrogen in the containment"}
+]
