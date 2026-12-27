@@ -43,24 +43,39 @@ h2{font-size:14px;color:var(--soft);margin:0 0 8px;font-weight:600}
 #source p{margin:0 0 10px;padding:6px 8px;border-radius:4px;font-size:15px}
 #source p b{display:block;font-size:13px;color:var(--teal)}
 #source p.mark{background:var(--mark)}
-#caption{background:var(--ink);color:#fff;border-radius:8px;padding:12px 16px;min-height:50px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:17px}
-#caption div{display:flex;gap:8px}
-button{font:600 14px system-ui;color:#fff;background:transparent;border:1px solid #8fa3a7;border-radius:6px;padding:7px 12px;cursor:pointer}
+header{align-items:center}
+header>*{flex:1}
+header span{text-align:right}
+#pill{flex:none;display:flex;gap:4px;align-items:center;padding:5px;border-radius:99px;background:linear-gradient(#a9e6ff,#7fd6fb);border:1.5px solid #3aa0ee;box-shadow:0 3px 12px #2a90d844}
+button{font:600 14px system-ui;color:#0c2a3a;background:none;border:0;border-radius:99px;padding:6px 14px;cursor:pointer}
+#pause{background:#000;color:#fff;min-width:68px}
+#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#bubble,#arrow{position:fixed;z-index:8;pointer-events:none;visibility:hidden}
+#bubble{left:0;top:0;padding:12px 20px;border-radius:24px;background:#fff;color:#000;font-size:21px;line-height:1.3;letter-spacing:-.01em;box-shadow:0 0 0 1px #0001,0 8px 28px #0005}
+#bubble.typing::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:2px;border-radius:50%;background:#000;vertical-align:-.08em}
+#arrow{left:0;top:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#arrow .edge{stroke:var(--ink);stroke-width:9}
+#arrow .line{stroke:#fff;stroke-width:5}
+#bubble.on,#arrow.on{visibility:visible}
+#log:not(:has(.answer)){padding-bottom:125px}
+#source:has(.mark){padding-bottom:125px}
 button:focus-visible{outline:3px solid var(--mark)}
 #cursor{position:fixed;left:0;top:0;width:28px;z-index:9;pointer-events:none;transition:transform .9s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 3px #0006)}
 #cursor.click::after{content:"";position:absolute;left:-18px;top:-18px;width:40px;height:40px;border-radius:50%;border:3px solid var(--teal);animation:r .45s forwards}
 @keyframes r{from{transform:scale(.2)}to{transform:scale(1.3);opacity:0}}
-@media(max-width:760px){#app{grid-template:minmax(0,1.5fr) minmax(0,1fr)/minmax(0,1fr)}#caption{font-size:15px;min-height:90px}.panel{padding:12px}#log{padding:12px}#term{font-size:13px}.answer{font-size:14px}.call ol{font-size:12px}#q{min-height:64px}}
+@media(max-width:760px){#app{grid-template:minmax(0,1.5fr) minmax(0,1fr)/minmax(0,1fr)}header{gap:8px}h1{font-size:17px}header span{flex:1 0 100%;text-align:left;order:1}#bubble{font-size:17px;padding:10px 16px;border-radius:20px}.panel{padding:12px}#log{padding:12px}#term{font-size:13px}.answer{font-size:14px}.call ol{font-size:12px}#q{min-height:64px}}
 @media(prefers-reduced-motion:reduce){#cursor{transition:none}#cursor.click::after{animation:none}}
 </style>
 </head>
 <body>
-<header><h1>NRC regulation search</h1><span>Recorded test runs, answers shortened. Interface is illustrative.</span></header>
+<header><h1>NRC regulation search</h1><div id="pill"><button id="replay">Replay</button><button id="pause">Pause</button></div><span>Recorded test runs, answers shortened. Interface is illustrative.</span></header>
 <main id="app">
   <section id="term"><div id="log"></div><div id="q"></div></section>
   <section class="panel" id="source"></section>
 </main>
-<div id="caption"><span id="say" aria-live="polite">Loading…</span><div><button id="pause">Pause</button><button id="replay">Replay</button></div></div>
+<div id="say" aria-live="polite"></div>
+<svg id="arrow" aria-hidden="true"><path class="edge"/><path class="line"/></svg>
+<div id="bubble" aria-hidden="true"></div>
 <footer><span id="date"></span><span>45 of 45 main answers correct, scored by Claude</span><span>First search alone: right passage in the top 8 for 20 of 26 questions (keyword search: 10)</span><span>Not official NRC guidance</span></footer>
 <div id="cursor"><svg viewBox="0 0 24 24" width="28"><path d="M1 1v18l5-4.5 3.2 7 3-1.4-3.1-6.8H16z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div>
 <script>
@@ -76,9 +91,48 @@ async function wait(ms, me) {
   }
 }
 const el = (tag, text, cls = '') => Object.assign(document.createElement(tag), {textContent: text, className: cls});
-const say = text => $('say').textContent = text;
+
+// A note: a bubble that types itself next to `target`, then an arrow to it. The bubble never covers the target.
+let place = () => {};
+function hideNote() {
+  place = () => {};
+  $('say').textContent = ''; $('bubble').className = ''; $('arrow').classList.remove('on');
+}
+async function note(text, target, where, me) {
+  hideNote();
+  const b = $('bubble');
+  place = () => {
+    const typed = b.textContent; b.textContent = text;  // measure at full size
+    const t = target.getBoundingClientRect(), side = $('source').getBoundingClientRect(), stacked = side.left < t.right;
+    const panel = target.closest('#term,#source').getBoundingClientRect(), gap = 40;
+    const home = where === 'side' ? side : panel;
+    b.style.maxWidth = Math.min(440, home.width - 48) + 'px';
+    const w = b.offsetWidth, h = b.offsetHeight;
+    let x = home.left + 32, y, from, to;
+    if (where === 'side' && !stacked) {
+      y = Math.max(side.top + 44, Math.min(t.top + t.height / 2 + 14, side.bottom - h - 12));
+      from = [x - 8, y + h / 2]; to = [t.right + 4, Math.max(t.top + 12, Math.min(from[1] - 24, t.bottom - 8))];
+    } else {
+      y = where === 'side' ? side.top + 44 : t.bottom + gap;
+      const above = where === 'above' || y + h > innerHeight - 8;
+      if (above) y = t.top - gap - h;
+      from = [x + 56, above ? y + h + 6 : y - 6]; to = [x + 28, above ? t.top - 4 : t.bottom + 4];
+    }
+    b.style.transform = `translate(${x}px,${y}px)`;
+    const a = Math.atan2(to[1] - from[1], to[0] - from[0]), tip = d => `${to[0] - 15 * Math.cos(a + d)} ${to[1] - 15 * Math.sin(a + d)}`;
+    document.querySelectorAll('#arrow path').forEach(p => p.setAttribute('d', `M${from}L${to}M${tip(.65)}L${to}L${tip(-.65)}`));
+    b.textContent = typed;
+  };
+  place();
+  b.textContent = ''; b.className = 'on typing';
+  $('say').textContent = text;  // screen readers get the whole note at once
+  for (let i = 0; i < text.length; i += 2) { b.textContent = text.slice(0, i + 2); await wait(40, me); }
+  b.className = 'on'; $('arrow').classList.add('on');
+}
+addEventListener('resize', () => place());
 
 function clear() {
+  hideNote();
   $('q').textContent = ''; $('q').className = '';
   $('log').replaceChildren(); showSource();
 }
@@ -102,7 +156,7 @@ function showCall(search) {
   log(row);
   return () => {
     search.results.forEach((r, i) => list.append(el('li', `${i + 1}. ${r}`, i === search.hit ? 'hit' : '')));
-    $('log').scrollTop = $('log').scrollHeight;
+    $('log').scrollTop = Math.min($('log').scrollHeight, list.querySelector('.hit').offsetTop - $('log').offsetTop - 30);  // keep the marked result in view
   };
 }
 function showSource(search) {
@@ -119,7 +173,7 @@ function showSource(search) {
 }
 async function scene(s, text, me) {
   clear();
-  say(text.ask);
+  await note(text.ask, $('q'), 'above', me);
   await click($('q'), me);
   $('q').className = 'on';
   for (const c of s.question) { $('q').textContent += c; await wait(35, me); }
@@ -128,25 +182,30 @@ async function scene(s, text, me) {
   log(el('div', s.question, 'you'));
   await wait(600, me);
   for (const [i, search] of s.searches.entries()) {
+    hideNote(); showSource();
     const fill = showCall(search);
-    say(text.search[i]);
-    await wait(2600, me);
+    await note(text.search[i], $('log').lastChild, 'below', me);
+    await wait(1600, me);
+    hideNote();
     fill();
-    say(text.found[i]);
-    if (i < s.searches.length - 1) showSource(search);  // show why it searches again
-    await wait(4000, me);
+    const again = i < s.searches.length - 1;
+    if (again) showSource(search);  // show why it searches again
+    await note(text.found[i], $('log').querySelector('.call:last-child .hit'), again || innerWidth <= 760 ? 'below' : 'side', me);
+    await wait(3000, me);
   }
+  hideNote();
   document.querySelectorAll('.call').forEach(c => c.classList.add('past'));
   const chip = el('span', s.cite, 'chip'), answer = el('div', '', s.notfound ? 'answer nf' : 'answer');
   answer.append(el('div', s.answer), chip);
   showSource();
   log(answer);
-  say(text.answer);
-  await wait(4500, me);
+  await note(text.answer, answer, 'side', me);
+  await wait(3500, me);
   await click(chip, me);
+  hideNote();
   showSource(s.searches.at(-1));
-  say(text.source);
-  await wait(4500, me);
+  await note(text.source, $('source').querySelector('.mark'), 'below', me);
+  await wait(3500, me);
 }
 const TEXT = [
   {ask: 'Ask Claude Code a question in plain English.', search: ['Claude rewords it: “drain” becomes “sanitary sewerage”, the rule’s own words.'],
@@ -173,7 +232,7 @@ fetch('demo.json').then(r => r.json()).then(d => {
   demo = d;
   $('date').textContent = `10 CFR Parts 20, 50 and 52, text as of ${d.date}`;
   play();
-}).catch(() => say('The demo could not load. Please refresh the page.'));
+}).catch(() => log(el('div', 'The demo could not load. Please refresh the page.')));
 </script>
 </body>
 </html>
