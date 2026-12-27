@@ -71,6 +71,17 @@ For full answers, open Claude Code in this folder and ask a question. To rerun t
 
 `eval` stops with a message if a newer regulation text no longer contains an expected answer.
 
+## Ask from any folder (MCP server)
+
+`server.py` offers the same search to Claude Code as a tool, `search_regulations`, and sends the answer rules from `CLAUDE.md` with it. Start it, then connect Claude Code once:
+
+```bash
+nohup .venv/bin/python server.py > data/server.log 2>&1 &
+claude mcp add --transport http --scope user nrc http://127.0.0.1:8765/mcp
+```
+
+It is a local test version: it accepts connections only from the same computer, has no login, and has to be started again after a restart. To disconnect it, run `claude mcp remove nrc -s user`.
+
 ## Limits
 
 - It covers only Parts 20, 50 and 52. Regulatory guides, NUREGs and other parts are not indexed.

@@ -213,6 +213,12 @@ def search(question, k=8, mode="auto"):
     return [db.execute("SELECT cite, head, body FROM chunks WHERE rowid = ?", (r,)).fetchone() for r in rowids]
 
 
+def report(question):
+    """The search results as text, for the command line and the MCP server."""
+    found = [f"--- {n}. {cite} | {head}\n{body}" for n, (cite, head, body) in enumerate(search(question), 1)]
+    return "\n\n".join([f"Regulation text as of {(DATA / 'date.txt').read_text()}", *found])
+
+
 def evaluate(file="tests.json", modes=MODES, k=8):
     """Score search on a question file: found = a returned passage from the right section contains the answer."""
     tests = json.loads((Path(__file__).parent / file).read_text())
@@ -248,9 +254,7 @@ if __name__ == "__main__":
     elif cmd == "index":
         index()
     elif cmd == "search" and len(sys.argv) > 2:
-        print("Regulation text as of", (DATA / "date.txt").read_text())
-        for n, (cite, head, body) in enumerate(search(" ".join(sys.argv[2:])), 1):
-            print(f"\n--- {n}. {cite} | {head}\n{body}")
+        print(report(" ".join(sys.argv[2:])))
     elif cmd == "eval":
         evaluate(*sys.argv[2:3])
     else:
