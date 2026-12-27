@@ -20,7 +20,7 @@ SCENES = [
 for s in SCENES:
     s["searches"] = []
     for query in filter(None, (s["question"], s.pop("retry", None))):
-        rows = rag.search(query)
+        rows = rag.search(query, mode="keyword")  # the demo shows the keyword version
         s["searches"].append({"query": query, "results": [{"cite": c, "head": h} for c, h, _ in rows]})
     # The cited paragraph must come from the final search
     tag, quote = f"[{s['cite']}] ", s.pop("quote")

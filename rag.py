@@ -1,13 +1,18 @@
-"""NRC regulations search: rag.py fetch | index | search "<question>" | eval"""
-import gzip, json, re, sqlite3, sys, urllib.request
+"""NRC regulations search: rag.py fetch | index | search "<question>" | eval [file]"""
+import functools, gzip, json, re, sqlite3, sys, urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 DATA = Path(__file__).parent / "data"
 DB = DATA / "index.db"
 PARTS = (20, 50, 52)
+MODES = ("keyword", "auto")
 API = "https://www.ecfr.gov/api/versioner/v1"
-MAX_CHARS = 2000
+MAX_CHARS = 2000  # one search result
+PASSAGE_CHARS = 800  # one embedding: about a paragraph (the model reads 512 tokens at most)
+MODEL = "BAAI/bge-small-en-v1.5"
+QUERY_PREFIX = "Represent this sentence for searching relevant passages: "  # from the model's page
+VECTORS = DATA / "vectors.npz"
 STOP = set("a an and any are as at be by can do does for from how i if in is it its many much must "
            "of on or shall should that the there this to under was what when where which who why with".split())
 ROMAN = "i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx".split()
@@ -108,9 +113,52 @@ def chunks(lines):
         yield "\n".join(buf)
 
 
+def passages(head, lines, block):
+    """Split a block into paragraph-sized texts to embed, each with its section title and parent paragraph."""
+    first = {}  # citation -> its opening paragraph
+    for line in lines:
+        cite, sep, text = line.partition("] ")
+        if sep:
+            first.setdefault(cite, text)
+
+    def parent(line):
+        cite = line.partition("] ")[0]
+        while cite.endswith(")"):
+            cite = cite[:cite.rindex("(")]
+            if cite in first:
+                return first[cite][:300]
+        return ""
+
+    buf, above = "", ""
+    for line in block.split("\n"):
+        text = re.sub(r"^\[10 CFR [^\]]+\] ", "", line)
+        for part in re.split(r"(?<=[.;]) ", text):
+            if buf and len(buf) + len(part) > PASSAGE_CHARS:
+                yield f"{head}\n{above}\n{buf}"
+                buf = ""
+            if not buf:
+                above = parent(line)
+            buf = f"{buf} {part}".strip()
+    yield f"{head}\n{above}\n{buf}"
+
+
+def model(offline=True):
+    from fastembed import TextEmbedding  # imported here so fetch and keyword search work without it
+    return TextEmbedding(MODEL, cache_dir=str(DATA / "model"), threads=2,
+                         providers=["CPUExecutionProvider"], local_files_only=offline)
+
+
+def embed(texts, blocks_of):
+    import numpy as np
+    vecs = np.array(list(model(offline=False).embed(texts, batch_size=16)), dtype="float32")
+    np.savez(VECTORS, vecs=vecs, blocks=np.array(blocks_of))
+    print(vecs.shape, "(passages, numbers each)")
+
+
 def index():
     DB.unlink(missing_ok=True)
     db = sqlite3.connect(DB)
+    texts_to_embed, blocks_of = [], []
     db.execute("CREATE VIRTUAL TABLE chunks USING fts5(cite, head, body, tokenize='porter unicode61')")
     for part in PARTS:
         for div in ET.parse(DATA / f"part{part}.xml").iter():
@@ -120,44 +168,77 @@ def index():
             section = div.get("TYPE") == "SECTION"
             cite = f"10 CFR {div.get('N')}" if section else f"10 CFR Part {part}, {div.get('N')}"
             texts = list(blocks(div))
-            for body in chunks(label(cite, texts) if section else texts):
-                db.execute("INSERT INTO chunks VALUES (?,?,?)", (cite, head, body))
+            lines = label(cite, texts) if section else texts
+            for body in chunks(lines):
+                rowid = db.execute("INSERT INTO chunks VALUES (?,?,?)", (cite, head, body)).lastrowid
+                for passage in passages(head, lines, body):
+                    texts_to_embed.append(passage)
+                    blocks_of.append(rowid)
     db.commit()
     print(db.execute("SELECT count(*), count(DISTINCT cite) FROM chunks").fetchone(), "(chunks, sections)")
+    embed(texts_to_embed, blocks_of)
 
 
-def search(question, k=8):
+def by_keyword(question, k):
     words = [w for w in re.findall(r"\w+(?:\.\w+)*", question.lower()) if w not in STOP]
     if not words:
         return []
     query = " OR ".join(f'"{w}"' for w in words)
-    return sqlite3.connect(DB).execute(
-        "SELECT cite, head, body FROM chunks WHERE chunks MATCH ? ORDER BY bm25(chunks, 2, 3, 1) LIMIT ?",
-        (query, k)).fetchall()
+    return [r[0] for r in sqlite3.connect(DB).execute(
+        "SELECT rowid FROM chunks WHERE chunks MATCH ? ORDER BY bm25(chunks, 2, 3, 1) LIMIT ?", (query, k))]
 
 
-def evaluate(k=8):
-    """Score search on tests.json: found = a returned passage from the right section contains the answer."""
-    tests = json.loads((Path(__file__).parent / "tests.json").read_text())
+@functools.cache
+def loaded():
+    import numpy as np
+    data = np.load(VECTORS)
+    return model(), data["vecs"], data["blocks"]
+
+
+def by_meaning(question, k):
+    embedder, vecs, blocks_of = loaded()
+    scores = vecs @ next(iter(embedder.embed([QUERY_PREFIX + question])))
+    # A block ranks by its best passage
+    return list(dict.fromkeys(int(blocks_of[i]) for i in scores.argsort()[::-1]))[:k]
+
+
+def search(question, k=8, mode="auto"):
+    """mode: keyword, meaning, or auto. Auto uses keyword search when the question names a section
+    (embeddings can't tell 50.46 from 50.47) and meaning otherwise. On tests.json, merging the two
+    rankings scored lower than meaning alone."""
+    if mode == "auto":
+        mode = "keyword" if re.search(r"\b(?:20|50|52)\.\d+", question) else "meaning"
+    rowids = (by_keyword if mode == "keyword" else by_meaning)(question, k)
+    db = sqlite3.connect(DB)
+    return [db.execute("SELECT cite, head, body FROM chunks WHERE rowid = ?", (r,)).fetchone() for r in rowids]
+
+
+def evaluate(file="tests.json", modes=MODES, k=8):
+    """Score search on a question file: found = a returned passage from the right section contains the answer."""
+    tests = json.loads((Path(__file__).parent / file).read_text())
     rows = sqlite3.connect(DB).execute("SELECT cite, body FROM chunks").fetchall()
     answerable = [t for t in tests if t["cites"]]
-    ranks = []
+    ranks = {mode: [] for mode in modes}
+    print("Rank of the answer:", *(f"{m:>8}" for m in modes))
     for t in answerable:
         def right(cite, body):
             return cite in t["cites"] and t["evidence"] in body
         # The regulation text can change between fetches: stop if an expected answer is gone
         if not any(right(*r) for r in rows):
             sys.exit(f"Bad test, answer not in the index: {t['q']}")
-        rank = next((n for n, (c, _, b) in enumerate(search(t["q"], k), 1) if right(c, b)), None)
-        ranks.append(rank)
-        print(f"{rank or 'MISS':>4}  {t['q']}  [{t['cites'][0]}]")
+        for mode in modes:
+            found = search(t["q"], k, mode)
+            ranks[mode].append(next((n for n, (c, _, b) in enumerate(found, 1) if right(c, b)), None))
+        print(" " * 19, *(f"{ranks[m][-1] or '-':>8}" for m in modes), "", t["q"])
     for t in tests:
         if not t["cites"] and any(re.search(t["absent"], b, re.I) for _, b in rows):
             sys.exit(f"Bad test, the index may cover: {t['q']}")
     for top in (1, 3, k):
-        print(f"Answer in top {top}: {sum(1 for r in ranks if r and r <= top)}/{len(ranks)}")
-    print(f"Mean reciprocal rank: {sum(1 / r for r in ranks if r) / len(ranks):.2f}")
-    print(f"Not scored: {len(tests) - len(ranks)} questions these parts don't cover (they test the answer, not the search)")
+        print(f"In top {top}, of {len(answerable):<8}", *(f"{sum(1 for r in ranks[m] if r and r <= top):>8}" for m in modes))
+    print(f"{'Mean reciprocal rank':<19}", *(f"{sum(1 / r for r in ranks[m] if r) / len(answerable):>7.2f}" for m in modes))
+    if len(tests) > len(answerable):
+        print(f"Not scored: {len(tests) - len(answerable)} questions these parts don't cover "
+              "(they test the answer, not the search)")
 
 
 if __name__ == "__main__":
@@ -171,6 +252,6 @@ if __name__ == "__main__":
         for n, (cite, head, body) in enumerate(search(" ".join(sys.argv[2:])), 1):
             print(f"\n--- {n}. {cite} | {head}\n{body}")
     elif cmd == "eval":
-        evaluate()
+        evaluate(*sys.argv[2:3])
     else:
         sys.exit(__doc__)
