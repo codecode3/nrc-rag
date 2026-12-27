@@ -54,17 +54,18 @@ button{font:600 14px system-ui;color:#0c2a3a;background:none;border:0;border-rad
 #bubble{left:0;top:0;padding:12px 20px;border-radius:24px;background:#fff;color:#000;font-size:21px;line-height:1.3;letter-spacing:-.01em;box-shadow:0 0 0 1px #0001,0 8px 28px #0005}
 #bubble.typing::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:2px;border-radius:50%;background:#000;vertical-align:-.08em}
 #arrow{left:0;top:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#arrow .edge{stroke:var(--ink);stroke-width:9}
-#arrow .line{stroke:#fff;stroke-width:5}
+#arrow path{stroke:#3aa0ee;stroke-width:3.5}
+#arrow.on path{animation:draw .35s ease-out}
+@keyframes draw{from{stroke-dasharray:0 200}to{stroke-dasharray:200 0}}
 #bubble.on,#arrow.on{visibility:visible}
 #log:not(:has(.answer)){padding-bottom:125px}
 #source:has(.mark){padding-bottom:125px}
 button:focus-visible{outline:3px solid var(--mark)}
-#cursor{position:fixed;left:0;top:0;width:28px;z-index:9;pointer-events:none;transition:transform .9s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 3px #0006)}
+#cursor{position:fixed;left:0;top:0;width:28px;z-index:7;pointer-events:none;transition:transform .9s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 3px #0006)}
 #cursor.click::after{content:"";position:absolute;left:-18px;top:-18px;width:40px;height:40px;border-radius:50%;border:3px solid var(--teal);animation:r .45s forwards}
 @keyframes r{from{transform:scale(.2)}to{transform:scale(1.3);opacity:0}}
 @media(max-width:760px){#app{grid-template:minmax(0,1.5fr) minmax(0,1fr)/minmax(0,1fr)}header{gap:8px}h1{font-size:17px}header span{flex:1 0 100%;text-align:left;order:1}#bubble{font-size:17px;padding:10px 16px;border-radius:20px}.panel{padding:12px}#log{padding:12px}#term{font-size:13px}.answer{font-size:14px}.call ol{font-size:12px}#q{min-height:64px}}
-@media(prefers-reduced-motion:reduce){#cursor{transition:none}#cursor.click::after{animation:none}}
+@media(prefers-reduced-motion:reduce){#cursor{transition:none}#cursor.click::after,#arrow.on path{animation:none}}
 </style>
 </head>
 <body>
@@ -74,7 +75,7 @@ button:focus-visible{outline:3px solid var(--mark)}
   <section class="panel" id="source"></section>
 </main>
 <div id="say" aria-live="polite"></div>
-<svg id="arrow" aria-hidden="true"><path class="edge"/><path class="line"/></svg>
+<svg id="arrow" aria-hidden="true"><path/></svg>
 <div id="bubble" aria-hidden="true"></div>
 <footer><span id="date"></span><span>45 of 45 main answers correct, scored by Claude</span><span>First search alone: right passage in the top 8 for 20 of 26 questions (keyword search: 10)</span><span>Not official NRC guidance</span></footer>
 <div id="cursor"><svg viewBox="0 0 24 24" width="28"><path d="M1 1v18l5-4.5 3.2 7 3-1.4-3.1-6.8H16z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div>
@@ -104,23 +105,23 @@ async function note(text, target, where, me) {
   place = () => {
     const typed = b.textContent; b.textContent = text;  // measure at full size
     const t = target.getBoundingClientRect(), side = $('source').getBoundingClientRect(), stacked = side.left < t.right;
-    const panel = target.closest('#term,#source').getBoundingClientRect(), gap = 40;
+    const panel = target.closest('#term,#source').getBoundingClientRect(), gap = 46;
     const home = where === 'side' ? side : panel;
     b.style.maxWidth = Math.min(440, home.width - 48) + 'px';
     const w = b.offsetWidth, h = b.offsetHeight;
-    let x = home.left + 32, y, from, to;
+    let x = home.left + 32, y, from, bend, to;  // the arrow curves from the bubble, through bend, to the target
     if (where === 'side' && !stacked) {
       y = Math.max(side.top + 44, Math.min(t.top + t.height / 2 + 14, side.bottom - h - 12));
-      from = [x - 8, y + h / 2]; to = [t.right + 4, Math.max(t.top + 12, Math.min(from[1] - 24, t.bottom - 8))];
+      from = [x - 7, y + h / 2]; to = [t.right + 7, Math.max(t.top + 11, Math.min(from[1] - 26, t.bottom - 8))]; bend = [from[0] - 14, to[1]];
     } else {
-      y = where === 'side' ? side.top + 44 : t.bottom + gap;
+      y = t.bottom + gap;
       const above = where === 'above' || y + h > innerHeight - 8;
       if (above) y = t.top - gap - h;
-      from = [x + 56, above ? y + h + 6 : y - 6]; to = [x + 28, above ? t.top - 4 : t.bottom + 4];
+      from = [x + 58, above ? y + h + 7 : y - 7]; to = [x + 30, above ? t.top - 7 : t.bottom + 7]; bend = [to[0], from[1]];
     }
     b.style.transform = `translate(${x}px,${y}px)`;
-    const a = Math.atan2(to[1] - from[1], to[0] - from[0]), tip = d => `${to[0] - 15 * Math.cos(a + d)} ${to[1] - 15 * Math.sin(a + d)}`;
-    document.querySelectorAll('#arrow path').forEach(p => p.setAttribute('d', `M${from}L${to}M${tip(.65)}L${to}L${tip(-.65)}`));
+    const a = Math.atan2(to[1] - bend[1], to[0] - bend[0]), tip = d => `${to[0] - 11 * Math.cos(a + d)} ${to[1] - 11 * Math.sin(a + d)}`;
+    $('arrow').firstChild.setAttribute('d', `M${from}Q${bend} ${to}M${tip(.7)}L${to}L${tip(-.7)}`);
     b.textContent = typed;
   };
   place();
