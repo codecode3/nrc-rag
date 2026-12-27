@@ -5,46 +5,41 @@
    "question": "What is the peak cladding temperature limit for emergency core cooling?",
    "answer": "The calculated maximum fuel element cladding temperature must not exceed 2200 °F.",
    "cite": "10 CFR 50.46(b)(1)",
-   "searches": [
+   "results": [
     {
-     "query": "What is the peak cladding temperature limit for emergency core cooling?",
-     "results": [
-      {
-       "cite": "10 CFR 50.46",
-       "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
-      },
-      {
-       "cite": "10 CFR 50.46",
-       "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
-      },
-      {
-       "cite": "10 CFR 50.46",
-       "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
-      },
-      {
-       "cite": "10 CFR Part 50, Appendix K to Part 50",
-       "head": "Appendix K to Part 50—ECCS Evaluation Models"
-      },
-      {
-       "cite": "10 CFR Part 50, Appendix A to Part 50",
-       "head": "Appendix A to Part 50—General Design Criteria for Nuclear Power Plants"
-      },
-      {
-       "cite": "10 CFR Part 50, Appendix K to Part 50",
-       "head": "Appendix K to Part 50—ECCS Evaluation Models"
-      },
-      {
-       "cite": "10 CFR Part 50, Appendix A to Part 50",
-       "head": "Appendix A to Part 50—General Design Criteria for Nuclear Power Plants"
-      },
-      {
-       "cite": "10 CFR Part 50, Appendix E to Part 50",
-       "head": "Appendix E to Part 50—Emergency Planning and Preparedness for Production and Utilization Facilities"
-      }
-     ]
+     "cite": "10 CFR 50.46",
+     "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
+    },
+    {
+     "cite": "10 CFR 50.46",
+     "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
+    },
+    {
+     "cite": "10 CFR 50.46",
+     "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix A to Part 50",
+     "head": "Appendix A to Part 50—General Design Criteria for Nuclear Power Plants"
+    },
+    {
+     "cite": "10 CFR 50.46",
+     "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix A to Part 50",
+     "head": "Appendix A to Part 50—General Design Criteria for Nuclear Power Plants"
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix K to Part 50",
+     "head": "Appendix K to Part 50—ECCS Evaluation Models"
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix K to Part 50",
+     "head": "Appendix K to Part 50—ECCS Evaluation Models"
     }
    ],
-   "hit": 0,
+   "hit": 2,
    "source": [
     {
      "cite": "10 CFR 50.46(a)(3)(iii)",
@@ -57,90 +52,76 @@
    ]
   },
   {
-   "question": "How long is a combined license valid?",
-   "answer": "Up to 40 years, counted from the date the Commission finds that acceptance criteria are met, or allows operation during an interim period.",
-   "cite": "10 CFR 52.104",
-   "searches": [
+   "question": "Can we pour radioactive waste down the drain?",
+   "answer": "Only if every condition is met. For example, the material must dissolve or disperse readily in water, and the amount must stay within monthly and yearly limits.",
+   "cite": "10 CFR 20.2003(a)",
+   "results": [
     {
-     "query": "How long is a combined license valid?",
-     "results": [
-      {
-       "cite": "10 CFR 52.55",
-       "head": "§ 52.55 Duration of certification."
-      },
-      {
-       "cite": "10 CFR 52.147",
-       "head": "§ 52.147 Duration of design approval."
-      },
-      {
-       "cite": "10 CFR 52.26",
-       "head": "§ 52.26 Duration of permit."
-      },
-      {
-       "cite": "10 CFR Part 52, Appendix F to Part 52",
-       "head": "Appendix F to Part 52—Design Certification Rule for the APR1400 Design"
-      },
-      {
-       "cite": "10 CFR 52.25",
-       "head": "§ 52.25 Extent of activities permitted."
-      },
-      {
-       "cite": "10 CFR Part 50, Appendix C to Part 50",
-       "head": "Appendix C to Part 50—A Guide for the Financial Data and Related Information Required To Establish Financial Qualifications for Construction Permits and Combined Licenses"
-      },
-      {
-       "cite": "10 CFR 50.55a",
-       "head": "§ 50.55a Codes and standards."
-      },
-      {
-       "cite": "10 CFR Part 52, Appendix G to Part 52",
-       "head": "Appendix G to Part 52—Design Certification Rule for NuScale"
-      }
-     ]
+     "cite": "10 CFR Part 50, Appendix I to Part 50",
+     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
     },
     {
-     "query": "duration of combined license",
-     "results": [
-      {
-       "cite": "10 CFR 52.104",
-       "head": "§ 52.104 Duration of combined license."
-      },
-      {
-       "cite": "10 CFR 52.147",
-       "head": "§ 52.147 Duration of design approval."
-      },
-      {
-       "cite": "10 CFR 52.26",
-       "head": "§ 52.26 Duration of permit."
-      },
-      {
-       "cite": "10 CFR 52.55",
-       "head": "§ 52.55 Duration of certification."
-      },
-      {
-       "cite": "10 CFR 52.61",
-       "head": "§ 52.61 Duration of renewal."
-      },
-      {
-       "cite": "10 CFR 52.33",
-       "head": "§ 52.33 Duration of renewal."
-      },
-      {
-       "cite": "10 CFR 52.181",
-       "head": "§ 52.181 Duration of renewal."
-      },
-      {
-       "cite": "10 CFR 52.173",
-       "head": "§ 52.173 Duration of manufacturing license."
-      }
-     ]
+     "cite": "10 CFR 20.2003",
+     "head": "§ 20.2003 Disposal by release into sanitary sewerage."
+    },
+    {
+     "cite": "10 CFR 20.2004",
+     "head": "§ 20.2004 Treatment or disposal by incineration."
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix I to Part 50",
+     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix I to Part 50",
+     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix I to Part 50",
+     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix I to Part 50",
+     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix I to Part 50",
+     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
     }
    ],
-   "hit": 0,
+   "hit": 1,
    "source": [
     {
-     "cite": "10 CFR 52.104",
-     "text": "A combined license is issued for a specified period not to exceed 40 years from the date on which the Commission makes a finding that acceptance criteria are met under § 52.103(g) or allowing operation during an interim period under the combined license under § 52.103(c)."
+     "cite": "10 CFR 20.2003(a)",
+     "text": "(a) A licensee may discharge licensed material into sanitary sewerage if each of the following conditions is satisfied:"
+    },
+    {
+     "cite": "10 CFR 20.2003(a)(1)",
+     "text": "(1) The material is readily soluble (or is readily dispersible biological material) in water; and"
+    },
+    {
+     "cite": "10 CFR 20.2003(a)(2)",
+     "text": "(2) The quantity of licensed or other radioactive material that the licensee releases into the sewer in 1 month divided by the average monthly volume of water released into the sewer by the licensee does not exceed the concentration listed in table 3 of appendix B to part 20; and"
+    },
+    {
+     "cite": "10 CFR 20.2003(a)(3)",
+     "text": "(3) If more than one radionuclide is released, the following conditions must also be satisfied:"
+    },
+    {
+     "cite": "10 CFR 20.2003(a)(3)(i)",
+     "text": "(i) The licensee shall determine the fraction of the limit in table 3 of appendix B to part 20 represented by discharges into sanitary sewerage by dividing the actual monthly average concentration of each radionuclide released by the licensee into the sewer by the concentration of that radionuclide listed in table 3 of appendix B to part 20; and"
+    },
+    {
+     "cite": "10 CFR 20.2003(a)(3)(ii)",
+     "text": "(ii) The sum of the fractions for each radionuclide required by paragraph (a)(3)(i) of this section does not exceed unity; and"
+    },
+    {
+     "cite": "10 CFR 20.2003(a)(4)",
+     "text": "(4) The total quantity of licensed and other radioactive material that the licensee releases into the sanitary sewerage system in a year does not exceed 5 curies (185 GBq) of hydrogen-3, 1 curie (37 GBq) of carbon-14, and 1 curie (37 GBq) of all other radioactive materials combined."
+    },
+    {
+     "cite": "10 CFR 20.2003(b)",
+     "text": "(b) Excreta from individuals undergoing medical diagnosis or therapy with radioactive material are not subject to the limitations contained in paragraph (a) of this section."
     }
    ]
   },
@@ -149,43 +130,38 @@
    "notfound": true,
    "answer": "Not found in 10 CFR Parts 20, 50 and 52. For a cask in the spent fuel pool, the closest rule points to Parts 71 and 72 and the cask's Certificate of Compliance, which aren't indexed.",
    "cite": "10 CFR 50.68(c)(2)",
-   "searches": [
+   "results": [
     {
-     "query": "What is the maximum enrichment allowed for a spent fuel shipping cask?",
-     "results": [
-      {
-       "cite": "10 CFR 50.68",
-       "head": "§ 50.68 Criticality accident requirements."
-      },
-      {
-       "cite": "10 CFR 50.64",
-       "head": "§ 50.64 Limitations on the use of highly enriched uranium (HEU) in domestic non-power reactors."
-      },
-      {
-       "cite": "10 CFR 20.1003",
-       "head": "§ 20.1003 Definitions."
-      },
-      {
-       "cite": "10 CFR Part 50, Appendix F to Part 50",
-       "head": "Appendix F to Part 50—Policy Relating to the Siting of Fuel Reprocessing Plants and Related Waste Management Facilities"
-      },
-      {
-       "cite": "10 CFR 50.64",
-       "head": "§ 50.64 Limitations on the use of highly enriched uranium (HEU) in domestic non-power reactors."
-      },
-      {
-       "cite": "10 CFR 50.155",
-       "head": "§ 50.155 Mitigation of beyond-design-basis events."
-      },
-      {
-       "cite": "10 CFR 50.155",
-       "head": "§ 50.155 Mitigation of beyond-design-basis events."
-      },
-      {
-       "cite": "10 CFR Part 50, Appendix K to Part 50",
-       "head": "Appendix K to Part 50—ECCS Evaluation Models"
-      }
-     ]
+     "cite": "10 CFR 50.68",
+     "head": "§ 50.68 Criticality accident requirements."
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix F to Part 50",
+     "head": "Appendix F to Part 50—Policy Relating to the Siting of Fuel Reprocessing Plants and Related Waste Management Facilities"
+    },
+    {
+     "cite": "10 CFR 50.68",
+     "head": "§ 50.68 Criticality accident requirements."
+    },
+    {
+     "cite": "10 CFR 20.2206",
+     "head": "§ 20.2206 Reports of individual monitoring."
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix K to Part 50",
+     "head": "Appendix K to Part 50—ECCS Evaluation Models"
+    },
+    {
+     "cite": "10 CFR 50.64",
+     "head": "§ 50.64 Limitations on the use of highly enriched uranium (HEU) in domestic non-power reactors."
+    },
+    {
+     "cite": "10 CFR 50.155",
+     "head": "§ 50.155 Mitigation of beyond-design-basis events."
+    },
+    {
+     "cite": "10 CFR Part 50, Appendix F to Part 50",
+     "head": "Appendix F to Part 50—Policy Relating to the Siting of Fuel Reprocessing Plants and Related Waste Management Facilities"
     }
    ],
    "hit": 0,
