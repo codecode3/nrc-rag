@@ -4,7 +4,7 @@ Ask a plain-English question about U.S. nuclear regulations and get an answer th
 
 It is a small retrieval-augmented generation (RAG) prototype over the public text of 10 CFR Parts 20 (radiation protection), 50 (reactor licensing) and 52 (combined licenses, early site permits and design certifications). Search runs locally. [Claude Code](https://claude.com/claude-code) reads the results and writes the answer.
 
-**[Watch the 60-second recorded demo](https://nrc-rag-demo.web.app)**
+**[Watch the short recorded demo](https://nrc-rag-demo.web.app)**
 
 [![Question: What is the peak cladding temperature limit? Answer: 2200 °F, 10 CFR 50.46(b)(1)](demo/preview.png)](https://nrc-rag-demo.web.app)
 
