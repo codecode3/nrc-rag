@@ -1,4 +1,4 @@
-"""NRC regulations search: rag.py fetch | index | search "<question>" """
+"""NRC regulations search: rag.py fetch | index | search "<question>" | eval"""
 import gzip, json, re, sqlite3, sys, urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -136,6 +136,30 @@ def search(question, k=8):
         (query, k)).fetchall()
 
 
+def evaluate(k=8):
+    """Score search on tests.json: found = a returned passage from the right section contains the answer."""
+    tests = json.loads((Path(__file__).parent / "tests.json").read_text())
+    rows = sqlite3.connect(DB).execute("SELECT cite, body FROM chunks").fetchall()
+    answerable = [t for t in tests if t["cites"]]
+    ranks = []
+    for t in answerable:
+        def right(cite, body):
+            return cite in t["cites"] and t["evidence"] in body
+        # The regulation text can change between fetches: stop if an expected answer is gone
+        if not any(right(*r) for r in rows):
+            sys.exit(f"Bad test, answer not in the index: {t['q']}")
+        rank = next((n for n, (c, _, b) in enumerate(search(t["q"], k), 1) if right(c, b)), None)
+        ranks.append(rank)
+        print(f"{rank or 'MISS':>4}  {t['q']}  [{t['cites'][0]}]")
+    for t in tests:
+        if not t["cites"] and any(re.search(t["absent"], b, re.I) for _, b in rows):
+            sys.exit(f"Bad test, the index may cover: {t['q']}")
+    for top in (1, 3, k):
+        print(f"Answer in top {top}: {sum(1 for r in ranks if r and r <= top)}/{len(ranks)}")
+    print(f"Mean reciprocal rank: {sum(1 / r for r in ranks if r) / len(ranks):.2f}")
+    print(f"Not scored: {len(tests) - len(ranks)} questions these parts don't cover (they test the answer, not the search)")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "fetch":
@@ -146,5 +170,7 @@ if __name__ == "__main__":
         print("Regulation text as of", (DATA / "date.txt").read_text())
         for n, (cite, head, body) in enumerate(search(" ".join(sys.argv[2:])), 1):
             print(f"\n--- {n}. {cite} | {head}\n{body}")
+    elif cmd == "eval":
+        evaluate()
     else:
         sys.exit(__doc__)
