@@ -2,201 +2,208 @@
  "date": "2026-12-22",
  "scenes": [
   {
-   "question": "What is the peak cladding temperature limit for emergency core cooling?",
-   "answer": "The calculated maximum fuel element cladding temperature must not exceed 2200 °F.",
-   "cite": "10 CFR 50.46(b)(1)",
-   "results": [
-    {
-     "cite": "10 CFR 50.46",
-     "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
-    },
-    {
-     "cite": "10 CFR 50.46",
-     "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
-    },
-    {
-     "cite": "10 CFR 50.46",
-     "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
-    },
-    {
-     "cite": "10 CFR Part 50, Appendix A to Part 50",
-     "head": "Appendix A to Part 50—General Design Criteria for Nuclear Power Plants"
-    },
-    {
-     "cite": "10 CFR 50.46",
-     "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
-    },
-    {
-     "cite": "10 CFR Part 50, Appendix A to Part 50",
-     "head": "Appendix A to Part 50—General Design Criteria for Nuclear Power Plants"
-    },
-    {
-     "cite": "10 CFR Part 50, Appendix K to Part 50",
-     "head": "Appendix K to Part 50—ECCS Evaluation Models"
-    },
-    {
-     "cite": "10 CFR Part 50, Appendix K to Part 50",
-     "head": "Appendix K to Part 50—ECCS Evaluation Models"
-    }
-   ],
-   "hit": 2,
-   "source": [
-    {
-     "cite": "10 CFR 50.46(a)(3)(iii)",
-     "text": "(iii) For each change to or error discovered in an acceptable evaluation model or in the application of such a model that affects the temperature calculation, the applicant or holder of a standard design approval or the applicant for a standard design certification (including an applicant after the Commission has adopted a final design certification rule) shall report the nature of the change or error and its estimated effect on the limiting ECCS analysis to the Commission and to any applicant or licensee referencing the design approval or design certification at least annually as specified in § 52.3 of this chapter. If the change or error is significant, the applicant or holder of the design approval or the applicant for the design certification shall provide this report within 30 days and include with the report a proposed schedule for providing a reanalysis or taking other action as may be needed to show compliance with § 50.46 requirements. The affected applicant or holder shall propose immediate steps to demonstrate compliance or bring plant design into compliance with § 50.46 requirements."
-    },
-    {
-     "cite": "10 CFR 50.46(b)(1)",
-     "text": "(b)(1) Peak cladding temperature. The calculated maximum fuel element cladding temperature shall not exceed 2200 °F."
-    }
-   ]
-  },
-  {
+   "n": 10,
+   "cite": "10 CFR 20.2003(a)(1)",
    "question": "Can we pour radioactive waste down the drain?",
-   "answer": "Only if every condition is met. For example, the material must dissolve or disperse readily in water, and the amount must stay within monthly and yearly limits.",
-   "cite": "10 CFR 20.2003(a)",
-   "results": [
+   "answer": "Only under specific conditions: an NRC licensee may discharge licensed material into sanitary sewerage if it is readily soluble (or readily dispersible biological material) in water, and otherwise may not use this route [10 CFR 20.2003(a), (a)(1)]. The monthly average concentration must stay within the limits in Part 20, Appendix B, Table 3 (with multiple radionuclides, the fractions of those limits must sum to no more than 1) [10 CFR 20.2003(a)(2)–(3)]. Yearly releases are also capped at 5 Ci (185 GBq) of hydrogen-3, 1 Ci (37 GBq) of carbon-14 and 1 Ci (37 GBq) of all other radioactive materials combined [10 CFR 20.2003(a)(4)].",
+   "searches": [
     {
-     "cite": "10 CFR Part 50, Appendix I to Part 50",
-     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
-    },
-    {
-     "cite": "10 CFR 20.2003",
-     "head": "§ 20.2003 Disposal by release into sanitary sewerage."
-    },
-    {
-     "cite": "10 CFR 20.2004",
-     "head": "§ 20.2004 Treatment or disposal by incineration."
-    },
-    {
-     "cite": "10 CFR Part 50, Appendix I to Part 50",
-     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
-    },
-    {
-     "cite": "10 CFR Part 50, Appendix I to Part 50",
-     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
-    },
-    {
-     "cite": "10 CFR Part 50, Appendix I to Part 50",
-     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
-    },
-    {
-     "cite": "10 CFR Part 50, Appendix I to Part 50",
-     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
-    },
-    {
-     "cite": "10 CFR Part 50, Appendix I to Part 50",
-     "head": "Appendix I to Part 50—Numerical Guides for Design Objectives and Limiting Conditions for Operation To Meet the Criterion “As Low as is Reasonably Achievable” for Radioactive Material in Light-Water-Cooled Nuclear Power Reactor Effluents"
-    }
-   ],
-   "hit": 1,
-   "source": [
-    {
-     "cite": "10 CFR 20.2003(a)",
-     "text": "(a) A licensee may discharge licensed material into sanitary sewerage if each of the following conditions is satisfied:"
-    },
-    {
+     "query": "disposal of licensed radioactive material by release into sanitary sewerage",
+     "hit": 0,
      "cite": "10 CFR 20.2003(a)(1)",
-     "text": "(1) The material is readily soluble (or is readily dispersible biological material) in water; and"
-    },
-    {
-     "cite": "10 CFR 20.2003(a)(2)",
-     "text": "(2) The quantity of licensed or other radioactive material that the licensee releases into the sewer in 1 month divided by the average monthly volume of water released into the sewer by the licensee does not exceed the concentration listed in table 3 of appendix B to part 20; and"
-    },
-    {
-     "cite": "10 CFR 20.2003(a)(3)",
-     "text": "(3) If more than one radionuclide is released, the following conditions must also be satisfied:"
-    },
-    {
-     "cite": "10 CFR 20.2003(a)(3)(i)",
-     "text": "(i) The licensee shall determine the fraction of the limit in table 3 of appendix B to part 20 represented by discharges into sanitary sewerage by dividing the actual monthly average concentration of each radionuclide released by the licensee into the sewer by the concentration of that radionuclide listed in table 3 of appendix B to part 20; and"
-    },
-    {
-     "cite": "10 CFR 20.2003(a)(3)(ii)",
-     "text": "(ii) The sum of the fractions for each radionuclide required by paragraph (a)(3)(i) of this section does not exceed unity; and"
-    },
-    {
-     "cite": "10 CFR 20.2003(a)(4)",
-     "text": "(4) The total quantity of licensed and other radioactive material that the licensee releases into the sanitary sewerage system in a year does not exceed 5 curies (185 GBq) of hydrogen-3, 1 curie (37 GBq) of carbon-14, and 1 curie (37 GBq) of all other radioactive materials combined."
-    },
-    {
-     "cite": "10 CFR 20.2003(b)",
-     "text": "(b) Excreta from individuals undergoing medical diagnosis or therapy with radioactive material are not subject to the limitations contained in paragraph (a) of this section."
+     "results": [
+      "§ 20.2003 Disposal by release into sanitary sewerage.",
+      "§ 20.2008 Disposal of certain byproduct material.",
+      "10 CFR Part 20, Appendix G to Part 20—Requirements for Transfers of Low-Level Radioactive Waste Intended for Disposal at Licensed Land Disposal Facilities and Manifests",
+      "§ 20.2001 General requirements.",
+      "10 CFR Part 20, Appendix G to Part 20—Requirements for Transfers of Low-Level Radioactive Waste Intended for Disposal at Licensed Land Disposal Facilities and Manifests",
+      "§ 50.34a Design objectives for equipment to control releases of radioactive material in effluents—nuclear power reactors.",
+      "§ 20.2005 Disposal of specific wastes.",
+      "10 CFR Part 20, Appendix G to Part 20—Requirements for Transfers of Low-Level Radioactive Waste Intended for Disposal at Licensed Land Disposal Facilities and Manifests"
+     ],
+     "source": [
+      {
+       "cite": "10 CFR 20.2003(a)",
+       "text": "(a) A licensee may discharge licensed material into sanitary sewerage if each of the following conditions is satisfied:"
+      },
+      {
+       "cite": "10 CFR 20.2003(a)(1)",
+       "text": "(1) The material is readily soluble (or is readily dispersible biological material) in water; and"
+      },
+      {
+       "cite": "10 CFR 20.2003(a)(2)",
+       "text": "(2) The quantity of licensed or other radioactive material that the licensee releases into the sewer in 1 month divided by the average monthly volume of water released into the sewer by the licensee does not exceed the concentration listed in table 3 of appendix B to part 20; and"
+      },
+      {
+       "cite": "10 CFR 20.2003(a)(3)",
+       "text": "(3) If more than one radionuclide is released, the following conditions must also be satisfied:"
+      },
+      {
+       "cite": "10 CFR 20.2003(a)(3)(i)",
+       "text": "(i) The licensee shall determine the fraction of the limit in table 3 of appendix B to part 20 represented by discharges into sanitary sewerage by dividing the actual monthly average concentration of each radionuclide released by the licensee into the sewer by the concentration of that radionuclide listed in table 3 of appendix B to part 20; and"
+      },
+      {
+       "cite": "10 CFR 20.2003(a)(3)(ii)",
+       "text": "(ii) The sum of the fractions for each radionuclide required by paragraph (a)(3)(i) of this section does not exceed unity; and"
+      },
+      {
+       "cite": "10 CFR 20.2003(a)(4)",
+       "text": "(4) The total quantity of licensed and other radioactive material that the licensee releases into the sanitary sewerage system in a year does not exceed 5 curies (185 GBq) of hydrogen-3, 1 curie (37 GBq) of carbon-14, and 1 curie (37 GBq) of all other radioactive materials combined."
+      },
+      {
+       "cite": "10 CFR 20.2003(b)",
+       "text": "(b) Excreta from individuals undergoing medical diagnosis or therapy with radioactive material are not subject to the limitations contained in paragraph (a) of this section."
+      }
+     ]
     }
    ]
   },
   {
-   "question": "What is the maximum enrichment allowed for a spent fuel shipping cask?",
-   "notfound": true,
-   "answer": "Not found in 10 CFR Parts 20, 50 and 52. For a cask in the spent fuel pool, the closest rule points to Parts 71 and 72 and the cask's Certificate of Compliance, which aren't indexed.",
-   "cite": "10 CFR 50.68(c)(2)",
-   "results": [
+   "n": 9,
+   "cite": "10 CFR 20.2106(f)",
+   "question": "How long do we keep records of each worker's radiation exposure?",
+   "answer": "Keep each monitored worker's dose records (NRC Form 5 or an equivalent record) until the NRC terminates each pertinent license requiring the record, not for a fixed number of years (10 CFR 20.2106(a), (c), (f)).",
+   "searches": [
     {
-     "cite": "10 CFR 50.68",
-     "head": "§ 50.68 Criticality accident requirements."
+     "query": "retention of records of individual occupational radiation dose monitoring results; how long must licensee preserve dose records",
+     "hit": 6,
+     "cite": "10 CFR 20.2106(a)",
+     "results": [
+      "§ 20.2104 Determination of prior occupational dose.",
+      "§ 20.2103 Records of surveys.",
+      "§ 20.2102 Records of radiation protection programs.",
+      "§ 20.2104 Determination of prior occupational dose.",
+      "§ 20.2104 Determination of prior occupational dose.",
+      "§ 20.1501 General.",
+      "§ 20.2106 Records of individual monitoring results.",
+      "§ 20.2107 Records of dose to individual members of the public."
+     ],
+     "source": [
+      {
+       "cite": "10 CFR 20.2106(a)",
+       "text": "(a) Recordkeeping requirement. Each licensee shall maintain records of doses received by all individuals for whom monitoring was required pursuant to § 20.1502, and records of doses received during planned special exposures, accidents, and emergency conditions. These records 5 must include, when applicable—"
+      },
+      {
+       "cite": "10 CFR 20.2106(a)",
+       "text": "5 Assessments of dose equivalent and records made using units in effect before the licensee's adoption of this part need not be changed."
+      },
+      {
+       "cite": "10 CFR 20.2106(a)(1)",
+       "text": "(1) The deep-dose equivalent to the whole body, lens dose equivalent, shallow-dose equivalent to the skin, and shallow-dose equivalent to the extremities;"
+      },
+      {
+       "cite": "10 CFR 20.2106(a)(2)",
+       "text": "(2) The estimated intake of radionuclides (see § 20.1202);"
+      },
+      {
+       "cite": "10 CFR 20.2106(a)(3)",
+       "text": "(3) The committed effective dose equivalent assigned to the intake of radionuclides;"
+      },
+      {
+       "cite": "10 CFR 20.2106",
+       "text": "(4) The specific information used to assess the committed effective dose equivalent pursuant to § 20.1204 (a) and (c), and when required by § 20.1502;"
+      },
+      {
+       "cite": "10 CFR 20.2106(a)(5)",
+       "text": "(5) The total effective dose equivalent when required by § 20.1202; and"
+      },
+      {
+       "cite": "10 CFR 20.2106(a)(6)",
+       "text": "(6) The total of the deep-dose equivalent and the committed dose to the organ receiving the highest total dose."
+      },
+      {
+       "cite": "10 CFR 20.2106(b)",
+       "text": "(b) Recordkeeping frequency. The licensee shall make entries of the records specified in paragraph (a) of this section at least annually."
+      },
+      {
+       "cite": "10 CFR 20.2106(c)",
+       "text": "(c) Recordkeeping format. The licensee shall maintain the records specified in paragraph (a) of this section on NRC Form 5, in accordance with the instructions for NRC Form 5, or in clear and legible records containing all the information required by NRC Form 5."
+      }
+     ]
     },
     {
-     "cite": "10 CFR Part 50, Appendix F to Part 50",
-     "head": "Appendix F to Part 50—Policy Relating to the Siting of Fuel Reprocessing Plants and Related Waste Management Facilities"
-    },
-    {
-     "cite": "10 CFR 50.68",
-     "head": "§ 50.68 Criticality accident requirements."
-    },
-    {
-     "cite": "10 CFR 20.2206",
-     "head": "§ 20.2206 Reports of individual monitoring."
-    },
-    {
-     "cite": "10 CFR Part 50, Appendix K to Part 50",
-     "head": "Appendix K to Part 50—ECCS Evaluation Models"
-    },
-    {
-     "cite": "10 CFR 50.64",
-     "head": "§ 50.64 Limitations on the use of highly enriched uranium (HEU) in domestic non-power reactors."
-    },
-    {
-     "cite": "10 CFR 50.155",
-     "head": "§ 50.155 Mitigation of beyond-design-basis events."
-    },
-    {
-     "cite": "10 CFR Part 50, Appendix F to Part 50",
-     "head": "Appendix F to Part 50—Policy Relating to the Siting of Fuel Reprocessing Plants and Related Waste Management Facilities"
+     "query": "20.2106",
+     "hit": 1,
+     "cite": "10 CFR 20.2106(f)",
+     "results": [
+      "§ 20.2106 Records of individual monitoring results.",
+      "§ 20.2106 Records of individual monitoring results.",
+      "§ 20.1009 Information collection requirements: OMB approval.",
+      "§ 20.1208 Dose equivalent to an embryo/fetus.",
+      "§ 20.1201 Occupational dose limits for adults."
+     ],
+     "source": [
+      {
+       "cite": "10 CFR 20.2106(d)",
+       "text": "(d) Privacy protection. The records required under this section should be protected from public disclosure because of their personal privacy nature. These records are protected by most State privacy laws and, when transferred to the NRC, are protected by the Privacy Act of 1974, Public Law 93-579, 5 U.S.C. 552a, and the Commission's regulations in 10 CFR part 9."
+      },
+      {
+       "cite": "10 CFR 20.2106(e)",
+       "text": "(e) The licensee shall maintain the records of dose to an embryo/fetus with the records of dose to the declared pregnant woman. The declaration of pregnancy shall also be kept on file, but may be maintained separately from the dose records."
+      },
+      {
+       "cite": "10 CFR 20.2106(f)",
+       "text": "(f) The licensee shall retain the required form or record until the Commission terminates each pertinent license requiring this record. This includes records required under the standards for protection against radiation in effect prior to January 1, 1994."
+      }
+     ]
     }
-   ],
-   "hit": 0,
-   "source": [
+   ]
+  },
+  {
+   "n": 28,
+   "cite": "10 CFR 50.68(c)(2)",
+   "notfound": true,
+   "question": "From what height is a shipping cask dropped to test it?",
+   "answer": "The drop height was not found in 10 CFR Parts 20, 50 and 52 (regulation text as of 2026-12-22). The returned text does say that spent fuel transportation packages are approved under Part 71 and that Part 71 requirements apply to fuel within such a package in a spent fuel pool (10 CFR 50.68(c), (c)(2)).",
+   "searches": [
     {
-     "cite": "10 CFR 50.68(b)(4)",
-     "text": "(4) If no credit for soluble boron is taken, the k-effective of the spent fuel storage racks loaded with fuel of the maximum fuel assembly reactivity must not exceed 0.95, at a 95 percent probability, 95 percent confidence level, if flooded with unborated water. If credit is taken for soluble boron, the k-effective of the spent fuel storage racks loaded with fuel of the maximum fuel assembly reactivity must not exceed 0.95, at a 95 percent probability, 95 percent confidence level, if flooded with borated water, and the k-effective must remain below 1.0 (subcritical), at a 95 percent probability, 95 percent confidence level, if flooded with unborated water."
-    },
-    {
-     "cite": "10 CFR 50.68(b)(5)",
-     "text": "(5) The quantity of SNM, other than nuclear fuel stored onsite, is less than the quantity necessary for a critical mass."
-    },
-    {
-     "cite": "10 CFR 50.68(b)(6)",
-     "text": "(6) Radiation monitors are provided in storage and associated handling areas when fuel is present to detect excessive radiation levels and to initiate appropriate safety actions."
-    },
-    {
-     "cite": "10 CFR 50.68(b)(7)",
-     "text": "(7) The maximum nominal U-235 enrichment of the fresh fuel assemblies is limited to five (5.0) percent by weight."
-    },
-    {
-     "cite": "10 CFR 50.68(b)(8)",
-     "text": "(8) The FSAR is amended no later than the next update which § 50.71(e) of this part requires, indicating that the licensee has chosen to comply with § 50.68(b)."
-    },
-    {
-     "cite": "10 CFR 50.68(c)",
-     "text": "(c) While a spent fuel transportation package approved under Part 71 of this chapter or spent fuel storage cask approved under Part 72 of this chapter is in the spent fuel pool:"
-    },
-    {
-     "cite": "10 CFR 50.68(c)(1)",
-     "text": "(1) The requirements in § 50.68(b) do not apply to the fuel located within that package or cask; and"
-    },
-    {
+     "query": "hypothetical accident conditions free drop test height for spent fuel shipping cask package",
+     "hit": 0,
      "cite": "10 CFR 50.68(c)(2)",
-     "text": "(2) The requirements in Part 71 or 72 of this chapter, as applicable, and the requirements of the Certificate of Compliance for that package or cask, apply to the fuel within that package or cask."
+     "results": [
+      "§ 50.68 Criticality accident requirements.",
+      "§ 50.34 Contents of applications; technical information.",
+      "10 CFR Part 50, Appendix K to Part 50—ECCS Evaluation Models",
+      "10 CFR Part 50, Appendix A to Part 50—General Design Criteria for Nuclear Power Plants",
+      "§ 50.68 Criticality accident requirements.",
+      "§ 50.44 Combustible gas control for nuclear power reactors.",
+      "§ 50.34 Contents of applications; technical information.",
+      "10 CFR Part 52, Appendix G to Part 52—Design Certification Rule for NuScale"
+     ],
+     "source": [
+      {
+       "cite": "10 CFR 50.68(b)(4)",
+       "text": "(4) If no credit for soluble boron is taken, the k-effective of the spent fuel storage racks loaded with fuel of the maximum fuel assembly reactivity must not exceed 0.95, at a 95 percent probability, 95 percent confidence level, if flooded with unborated water. If credit is taken for soluble boron, the k-effective of the spent fuel storage racks loaded with fuel of the maximum fuel assembly reactivity must not exceed 0.95, at a 95 percent probability, 95 percent confidence level, if flooded with borated water, and the k-effective must remain below 1.0 (subcritical), at a 95 percent probability, 95 percent confidence level, if flooded with unborated water."
+      },
+      {
+       "cite": "10 CFR 50.68(b)(5)",
+       "text": "(5) The quantity of SNM, other than nuclear fuel stored onsite, is less than the quantity necessary for a critical mass."
+      },
+      {
+       "cite": "10 CFR 50.68(b)(6)",
+       "text": "(6) Radiation monitors are provided in storage and associated handling areas when fuel is present to detect excessive radiation levels and to initiate appropriate safety actions."
+      },
+      {
+       "cite": "10 CFR 50.68(b)(7)",
+       "text": "(7) The maximum nominal U-235 enrichment of the fresh fuel assemblies is limited to five (5.0) percent by weight."
+      },
+      {
+       "cite": "10 CFR 50.68(b)(8)",
+       "text": "(8) The FSAR is amended no later than the next update which § 50.71(e) of this part requires, indicating that the licensee has chosen to comply with § 50.68(b)."
+      },
+      {
+       "cite": "10 CFR 50.68(c)",
+       "text": "(c) While a spent fuel transportation package approved under Part 71 of this chapter or spent fuel storage cask approved under Part 72 of this chapter is in the spent fuel pool:"
+      },
+      {
+       "cite": "10 CFR 50.68(c)(1)",
+       "text": "(1) The requirements in § 50.68(b) do not apply to the fuel located within that package or cask; and"
+      },
+      {
+       "cite": "10 CFR 50.68(c)(2)",
+       "text": "(2) The requirements in Part 71 or 72 of this chapter, as applicable, and the requirements of the Certificate of Compliance for that package or cask, apply to the fuel within that package or cask."
+      }
+     ]
     }
    ]
   }

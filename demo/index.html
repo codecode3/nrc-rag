@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <title>NRC regulation search: recorded demo</title>
-<meta name="description" content="Watch a 60-second demo: plain-English questions, answers cited to the exact paragraph.">
+<meta name="description" content="Watch a short demo: Claude searches the rules, checks what it found, and cites the exact paragraph.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nrc-rag-demo.web.app/">
 <meta property="og:title" content="Ask the NRC regulations a question">
-<meta property="og:description" content="Watch a 60-second demo: plain-English questions, answers cited to the exact paragraph.">
+<meta property="og:description" content="Watch a short demo: Claude searches the rules, checks what it found, and cites the exact paragraph.">
 <meta property="og:image" content="https://nrc-rag-demo.web.app/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,21 +22,24 @@ body{margin:0;height:100dvh;display:flex;flex-direction:column;gap:12px;padding:
 header,footer{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
 h1{font-size:20px;margin:0}
 header span,footer{color:var(--soft);font-size:13px}
-#app{flex:1;min-height:0;display:grid;grid-template:auto minmax(0,1fr)/1fr 1fr;gap:12px}
-.bar{grid-column:1/-1;display:flex;gap:8px}
-#q{flex:1;min-width:0;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:11px 14px;min-height:50px}
-#q.on{border-color:var(--teal)}
-#q.on::after{content:"";border-left:2px solid var(--teal);margin-left:1px}
-#go{align-self:stretch;display:grid;place-items:center;background:var(--teal);color:#fff;border-radius:8px;padding:0 22px;font-weight:600}
+#app{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1.15fr) minmax(0,1fr);gap:12px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto;min-height:0}
 h2{font-size:14px;color:var(--soft);margin:0 0 8px;font-weight:600}
-#answer:not(:empty){border-left:4px solid var(--teal);padding:2px 0 2px 14px;margin-bottom:18px;font-size:18px}
-#answer.nf{border-color:var(--warn)}
-.chip{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:6px;background:#dcecec;color:var(--teal);font-size:15px;font-weight:600}
-.query{font-size:14px;color:var(--soft);margin:0 0 6px}
-ol{margin:0 0 16px;padding-left:24px;font-size:14px}
-li{padding:3px 6px;border-radius:4px}
-li.hit{background:#dcecec}
+#term{background:#16201f;color:#e6eeec;border-radius:8px;display:flex;flex-direction:column;min-height:0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#log{flex:1;min-height:0;overflow:auto;padding:14px 16px}
+#log>div{margin-bottom:12px}
+#log .you{color:#fff;font-weight:600}
+#log .you::before,#q::before{content:"❯ ";color:#7fd1c7}
+.call b{color:#7fd1c7}
+.call ol{list-style:none;margin:4px 0 0;padding:0;font-size:13px;color:#9fb1ae}
+.call li{padding:1px 6px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.call li.hit{background:#25504d;color:#fff}
+.past li:not(.hit){display:none}
+.answer{border-left:3px solid #7fd1c7;padding-left:12px;color:#fff;font-size:15px}
+.answer.nf{border-color:#f0b35a}
+.chip{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:6px;background:#7fd1c7;color:#10201f;font-weight:600}
+#q{border-top:1px solid #3a4a48;padding:12px 16px;min-height:46px}
+#q.on::after{content:"";border-left:2px solid #7fd1c7;margin-left:1px}
 #source p{margin:0 0 10px;padding:6px 8px;border-radius:4px;font-size:15px}
 #source p b{display:block;font-size:13px;color:var(--teal)}
 #source p.mark{background:var(--mark)}
@@ -47,19 +50,18 @@ button:focus-visible{outline:3px solid var(--mark)}
 #cursor{position:fixed;left:0;top:0;width:28px;z-index:9;pointer-events:none;transition:transform .9s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 3px #0006)}
 #cursor.click::after{content:"";position:absolute;left:-18px;top:-18px;width:40px;height:40px;border-radius:50%;border:3px solid var(--teal);animation:r .45s forwards}
 @keyframes r{from{transform:scale(.2)}to{transform:scale(1.3);opacity:0}}
-@media(max-width:760px){#app{grid-template:auto minmax(0,1.2fr) minmax(0,1fr)/1fr}#caption{font-size:15px;min-height:90px}#answer:not(:empty){font-size:16px}.panel{padding:12px}#go{padding:0 14px}#q{min-height:74px}}
+@media(max-width:760px){#app{grid-template:minmax(0,1.5fr) minmax(0,1fr)/minmax(0,1fr)}#caption{font-size:15px;min-height:90px}.panel{padding:12px}#log{padding:12px}#term{font-size:13px}.answer{font-size:14px}.call ol{font-size:12px}#q{min-height:64px}}
 @media(prefers-reduced-motion:reduce){#cursor{transition:none}#cursor.click::after{animation:none}}
 </style>
 </head>
 <body>
-<header><h1>NRC regulation search</h1><span>Recorded demo of a working prototype. Interface is illustrative.</span></header>
+<header><h1>NRC regulation search</h1><span>Recorded test runs, answers shortened. Interface is illustrative.</span></header>
 <main id="app">
-  <div class="bar"><div id="q"></div><div id="go">Search</div></div>
-  <section class="panel" id="left"><div id="answer"></div><div id="results"></div></section>
+  <section id="term"><div id="log"></div><div id="q"></div></section>
   <section class="panel" id="source"></section>
 </main>
 <div id="caption"><span id="say" aria-live="polite">Loading…</span><div><button id="pause">Pause</button><button id="replay">Replay</button></div></div>
-<footer><span id="date"></span><span>Right passage in the top 8 for 20 of 26 test questions (keyword search: 10)</span><span>Not official NRC guidance</span></footer>
+<footer><span id="date"></span><span>45 of 45 main answers correct, scored by Claude</span><span>First search alone: right passage in the top 8 for 20 of 26 questions (keyword search: 10)</span><span>Not official NRC guidance</span></footer>
 <div id="cursor"><svg viewBox="0 0 24 24" width="28"><path d="M1 1v18l5-4.5 3.2 7 3-1.4-3.1-6.8H16z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div>
 <script>
 const $ = id => document.getElementById(id);
@@ -78,8 +80,11 @@ const say = text => $('say').textContent = text;
 
 function clear() {
   $('q').textContent = ''; $('q').className = '';
-  $('answer').replaceChildren(); $('answer').className = '';
-  $('results').replaceChildren(); $('source').replaceChildren(el('h2', 'Source text'));
+  $('log').replaceChildren(); showSource();
+}
+function log(row) {
+  $('log').append(row);
+  $('log').scrollTop = $('log').scrollHeight;
 }
 async function click(target, me) {
   const b = target.getBoundingClientRect(), x = b.left + Math.min(b.width / 2, 160), y = b.top + b.height / 2;
@@ -90,10 +95,27 @@ async function click(target, me) {
   await wait(450, me);
   $('cursor').className = '';
 }
-function showResults(s) {
-  const list = el('ol', '');
-  s.results.forEach((r, i) => list.append(el('li', r.head.startsWith('§') ? r.head : `${r.cite.split(',')[0]}, ${r.head}`, i === s.hit ? 'hit' : '')));
-  $('results').append(el('p', `Searched: “${s.question}”`, 'query'), list);
+function showCall(search) {
+  document.querySelectorAll('.call').forEach(c => c.classList.add('past'));  // earlier calls keep only their marked result
+  const row = el('div', '', 'call'), list = el('ol', '');
+  row.append('⏺ ', el('b', 'search_regulations'), ` “${search.query}”`, list);
+  log(row);
+  return () => {
+    search.results.forEach((r, i) => list.append(el('li', `${i + 1}. ${r}`, i === search.hit ? 'hit' : '')));
+    $('log').scrollTop = $('log').scrollHeight;
+  };
+}
+function showSource(search) {
+  $('source').replaceChildren(el('h2', 'Source text'));
+  if (!search) return;
+  let mark;
+  for (const p of search.source) {
+    const hit = !mark && p.cite === search.cite, row = el('p', '', hit ? 'mark' : '');
+    row.append(el('b', p.cite), p.text);
+    $('source').append(row);
+    if (hit) mark = row;
+  }
+  $('source').scrollTop = mark.offsetTop - $('source').offsetTop - 60;
 }
 async function scene(s, text, me) {
   clear();
@@ -101,37 +123,41 @@ async function scene(s, text, me) {
   await click($('q'), me);
   $('q').className = 'on';
   for (const c of s.question) { $('q').textContent += c; await wait(35, me); }
-  await wait(300, me);
-  await click($('go'), me);
-  $('q').className = '';
-  showResults(s);
-  say(text.found);
-  await wait(3200, me);
-  const chip = el('span', s.cite, 'chip');
-  $('answer').className = s.notfound ? 'nf' : '';
-  $('answer').append(el('div', s.answer), chip);
-  $('left').scrollTop = 0;
-  say(text.answer);
-  await wait(3500, me);
-  await click(chip, me);
-  let mark;
-  for (const p of s.source) {
-    const row = el('p', '', p.cite === s.cite ? 'mark' : '');
-    row.append(el('b', p.cite), p.text);
-    $('source').append(row);
-    if (p.cite === s.cite) mark ??= row;
+  await wait(500, me);
+  $('q').textContent = ''; $('q').className = '';
+  log(el('div', s.question, 'you'));
+  await wait(600, me);
+  for (const [i, search] of s.searches.entries()) {
+    const fill = showCall(search);
+    say(text.search[i]);
+    await wait(2600, me);
+    fill();
+    say(text.found[i]);
+    if (i < s.searches.length - 1) showSource(search);  // show why it searches again
+    await wait(4000, me);
   }
-  $('source').scrollTop = mark.offsetTop - $('source').offsetTop - 60;
+  document.querySelectorAll('.call').forEach(c => c.classList.add('past'));
+  const chip = el('span', s.cite, 'chip'), answer = el('div', '', s.notfound ? 'answer nf' : 'answer');
+  answer.append(el('div', s.answer), chip);
+  showSource();
+  log(answer);
+  say(text.answer);
+  await wait(4500, me);
+  await click(chip, me);
+  showSource(s.searches.at(-1));
   say(text.source);
   await wait(4500, me);
 }
 const TEXT = [
-  {ask: 'Ask a question in plain English.', found: 'It searches by meaning and ranks the closest passages.',
-   answer: 'The answer comes only from the retrieved text, with a citation.', source: 'Open the citation to check the exact paragraph.'},
-  {ask: 'Everyday words work too.', found: 'You said “drain”. The rule says “sanitary sewerage”. Search by meaning still finds it.',
-   answer: 'It answers from that rule.', source: 'The cited text lists every condition.'},
-  {ask: 'What if the documents don’t have the answer?', found: 'The results are related, but none gives a limit for the cask.',
-   answer: 'It says so instead of guessing.', source: 'And it shows which rules to check next.'},
+  {ask: 'Ask Claude Code a question in plain English.', search: ['Claude rewords it: “drain” becomes “sanitary sewerage”, the rule’s own words.'],
+   found: ['The search tool ranks the closest passages. The right rule comes first.'],
+   answer: 'Claude answers from the retrieved text, with a citation.', source: 'Open the citation to check the exact paragraph.'},
+  {ask: 'Some questions need more than one search.', search: ['It rewords the question and searches.', 'So it searches again, this time by section number.'],
+   found: ['Right section, ranked 7th. But this passage doesn’t say how long to keep the records.', 'Now the missing paragraph (f) is there.'],
+   answer: 'Search, check, search again, then answer.', source: 'Paragraph (f) says how long.'},
+  {ask: 'What if the documents don’t have the answer?', search: ['It searches the same way.'],
+   found: ['The results are related, but none gives a drop height.'],
+   answer: 'It says so instead of guessing.', source: 'And the closest rule points to Part 71, which isn’t indexed.'},
 ];
 async function play() {
   const me = ++run;
