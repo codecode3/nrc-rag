@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>NRC regulation search: recorded demo</title>
+<style>
+:root{--ink:#17262b;--soft:#586b70;--line:#d3dcdc;--bg:#e9eeed;--card:#fff;--teal:#0b5f66;--mark:#ffe58a;--warn:#8a4b08}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;gap:12px;padding:16px clamp(12px,3vw,40px);background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header,footer{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+h1{font-size:20px;margin:0}
+header span,footer{color:var(--soft);font-size:13px}
+#app{flex:1;min-height:0;display:grid;grid-template:auto minmax(0,1fr)/1fr 1fr;gap:12px}
+.bar{grid-column:1/-1;display:flex;gap:8px}
+#q{flex:1;min-width:0;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:11px 14px;min-height:50px}
+#q.on{border-color:var(--teal)}
+#q.on::after{content:"";border-left:2px solid var(--teal);margin-left:1px}
+#go{align-self:stretch;display:grid;place-items:center;background:var(--teal);color:#fff;border-radius:8px;padding:0 22px;font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto;min-height:0}
+h2{font-size:14px;color:var(--soft);margin:0 0 8px;font-weight:600}
+#answer:not(:empty){border-left:4px solid var(--teal);padding:2px 0 2px 14px;margin-bottom:18px;font-size:18px}
+#answer.nf{border-color:var(--warn)}
+.chip{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:6px;background:#dcecec;color:var(--teal);font-size:15px;font-weight:600}
+.query{font-size:14px;color:var(--soft);margin:0 0 6px}
+ol{margin:0 0 16px;padding-left:24px;font-size:14px}
+li{padding:3px 6px;border-radius:4px}
+li.hit{background:#dcecec}
+.miss{opacity:.5}
+#source p{margin:0 0 10px;padding:6px 8px;border-radius:4px;font-size:15px}
+#source p b{display:block;font-size:13px;color:var(--teal)}
+#source p.mark{background:var(--mark)}
+#caption{background:var(--ink);color:#fff;border-radius:8px;padding:12px 16px;min-height:50px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:17px}
+#caption div{display:flex;gap:8px}
+button{font:600 14px system-ui;color:#fff;background:transparent;border:1px solid #8fa3a7;border-radius:6px;padding:7px 12px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--mark)}
+#cursor{position:fixed;left:0;top:0;width:28px;z-index:9;pointer-events:none;transition:transform .9s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 3px #0006)}
+#cursor.click::after{content:"";position:absolute;left:-18px;top:-18px;width:40px;height:40px;border-radius:50%;border:3px solid var(--teal);animation:r .45s forwards}
+@keyframes r{from{transform:scale(.2)}to{transform:scale(1.3);opacity:0}}
+@media(max-width:760px){#app{grid-template:auto minmax(0,1.2fr) minmax(0,1fr)/1fr}#caption{font-size:15px;min-height:90px}#answer:not(:empty){font-size:16px}.panel{padding:12px}#go{padding:0 14px}#q{min-height:74px}}
+@media(prefers-reduced-motion:reduce){#cursor{transition:none}#cursor.click::after{animation:none}}
+</style>
+</head>
+<body>
+<header><h1>NRC regulation search</h1><span>Recorded demo of a working prototype. Interface is illustrative.</span></header>
+<main id="app">
+  <div class="bar"><div id="q"></div><div id="go">Search</div></div>
+  <section class="panel" id="left"><div id="answer"></div><div id="results"></div></section>
+  <section class="panel" id="source"></section>
+</main>
+<div id="caption"><span id="say" aria-live="polite">Loading…</span><div><button id="pause">Pause</button><button id="replay">Replay</button></div></div>
+<footer><span id="date"></span><span>Not official NRC guidance</span></footer>
+<div id="cursor"><svg viewBox="0 0 24 24" width="28"><path d="M1 1v18l5-4.5 3.2 7 3-1.4-3.1-6.8H16z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div>
+<script>
+const $ = id => document.getElementById(id);
+const speed = +new URLSearchParams(location.search).get('speed') || 1;  // ?speed=5 for testing
+let paused = false, run = 0;
+
+async function wait(ms, me) {
+  for (let t = 0; t < ms / speed || paused; ) {
+    await new Promise(r => setTimeout(r, 40));
+    if (me !== run) throw 'stopped';
+    if (!paused) t += 40;
+  }
+}
+const el = (tag, text, cls = '') => Object.assign(document.createElement(tag), {textContent: text, className: cls});
+const say = text => $('say').textContent = text;
+
+function clear() {
+  $('q').textContent = ''; $('q').className = '';
+  $('answer').replaceChildren(); $('answer').className = '';
+  $('results').replaceChildren(); $('source').replaceChildren(el('h2', 'Source text'));
+}
+async function click(target, me) {
+  const b = target.getBoundingClientRect(), x = b.left + Math.min(b.width / 2, 160), y = b.top + b.height / 2;
+  $('cursor').style.transform = `translate(${x}px,${y}px)`;
+  await wait(1100, me);
+  if (!target.contains(document.elementFromPoint(x, y))) console.error('cursor missed', target.id || target.className);
+  $('cursor').className = 'click';
+  await wait(450, me);
+  $('cursor').className = '';
+}
+function showResults(search, hit) {
+  const list = el('ol', '');
+  search.results.forEach((r, i) => list.append(el('li', r.head.startsWith('§') ? r.head : `${r.cite.split(',')[0]}, ${r.head}`, i === hit ? 'hit' : '')));
+  const box = el('div', '');
+  box.append(el('p', `Searched: “${search.query}”`, 'query'), list);
+  $('results').prepend(box);
+  return box;
+}
+async function scene(s, text, me) {
+  clear();
+  say(text.ask);
+  await click($('q'), me);
+  $('q').className = 'on';
+  for (const c of s.question) { $('q').textContent += c; await wait(35, me); }
+  await wait(300, me);
+  await click($('go'), me);
+  $('q').className = '';
+  const retry = s.searches[1];
+  const first = showResults(s.searches[0], retry ? -1 : s.hit);
+  say(text.found);
+  await wait(3200, me);
+  if (retry) {
+    first.className = 'miss';
+    showResults(retry, s.hit);
+    say(text.retry);
+    await wait(3500, me);
+  }
+  const chip = el('span', s.cite, 'chip');
+  $('answer').className = s.notfound ? 'nf' : '';
+  $('answer').append(el('div', s.answer), chip);
+  $('left').scrollTop = 0;
+  say(text.answer);
+  await wait(3500, me);
+  await click(chip, me);
+  let mark;
+  for (const p of s.source) {
+    const row = el('p', '', p.cite === s.cite ? 'mark' : '');
+    row.append(el('b', p.cite), p.text);
+    $('source').append(row);
+    if (p.cite === s.cite) mark ??= row;
+  }
+  $('source').scrollTop = mark.offsetTop - $('source').offsetTop - 60;
+  say(text.source);
+  await wait(4500, me);
+}
+const TEXT = [
+  {ask: 'Ask a question in plain English.', found: 'It searches the regulations and ranks the closest sections.',
+   answer: 'The answer comes only from the retrieved text, with a citation.', source: 'Open the citation to check the exact paragraph.'},
+  {ask: 'Some questions are worded unlike the regulation.', found: 'The first search finds rules for other approvals, not the combined license.',
+   retry: 'So Claude rewords the search and finds the right section.', answer: 'It answers from the right rule.', source: 'The cited text shows when the 40 years begin.'},
+  {ask: 'What if the documents don’t have the answer?', found: 'The results are related, but none gives a limit for the cask.',
+   answer: 'It says so instead of guessing.', source: 'And it shows which rules to check next.'},
+];
+async function play() {
+  const me = ++run;
+  paused = false; $('pause').textContent = 'Pause';
+  try {
+    for (;;) for (let i = 0; i < demo.scenes.length; i++) await scene(demo.scenes[i], TEXT[i], me);
+  } catch (e) { if (e !== 'stopped') throw e; }
+}
+$('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? 'Play' : 'Pause'; };
+$('replay').onclick = play;
+let demo;
+fetch('demo.json').then(r => r.json()).then(d => {
+  demo = d;
+  $('date').textContent = `10 CFR Parts 20, 50 and 52, text as of ${d.date}`;
+  play();
+}).catch(() => say('The demo could not load. Please refresh the page.'));
+</script>
+</body>
+</html>

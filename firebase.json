@@ -1,0 +1,8 @@
+{
+  "hosting": {
+    "site": "nrc-rag-demo",
+    "public": "demo",
+    "ignore": ["**/.*"],
+    "headers": [{ "source": "**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+  }
+}

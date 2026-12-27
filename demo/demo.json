@@ -1,0 +1,228 @@
+{
+ "date": "2026-12-22",
+ "scenes": [
+  {
+   "question": "What is the peak cladding temperature limit for emergency core cooling?",
+   "answer": "The calculated maximum fuel element cladding temperature must not exceed 2200 °F.",
+   "cite": "10 CFR 50.46(b)(1)",
+   "searches": [
+    {
+     "query": "What is the peak cladding temperature limit for emergency core cooling?",
+     "results": [
+      {
+       "cite": "10 CFR 50.46",
+       "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
+      },
+      {
+       "cite": "10 CFR 50.46",
+       "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
+      },
+      {
+       "cite": "10 CFR 50.46",
+       "head": "§ 50.46 Acceptance criteria for emergency core cooling systems for light-water nuclear power reactors."
+      },
+      {
+       "cite": "10 CFR Part 50, Appendix K to Part 50",
+       "head": "Appendix K to Part 50—ECCS Evaluation Models"
+      },
+      {
+       "cite": "10 CFR Part 50, Appendix A to Part 50",
+       "head": "Appendix A to Part 50—General Design Criteria for Nuclear Power Plants"
+      },
+      {
+       "cite": "10 CFR Part 50, Appendix K to Part 50",
+       "head": "Appendix K to Part 50—ECCS Evaluation Models"
+      },
+      {
+       "cite": "10 CFR Part 50, Appendix A to Part 50",
+       "head": "Appendix A to Part 50—General Design Criteria for Nuclear Power Plants"
+      },
+      {
+       "cite": "10 CFR Part 50, Appendix E to Part 50",
+       "head": "Appendix E to Part 50—Emergency Planning and Preparedness for Production and Utilization Facilities"
+      }
+     ]
+    }
+   ],
+   "hit": 0,
+   "source": [
+    {
+     "cite": "10 CFR 50.46(a)(3)(iii)",
+     "text": "(iii) For each change to or error discovered in an acceptable evaluation model or in the application of such a model that affects the temperature calculation, the applicant or holder of a standard design approval or the applicant for a standard design certification (including an applicant after the Commission has adopted a final design certification rule) shall report the nature of the change or error and its estimated effect on the limiting ECCS analysis to the Commission and to any applicant or licensee referencing the design approval or design certification at least annually as specified in § 52.3 of this chapter. If the change or error is significant, the applicant or holder of the design approval or the applicant for the design certification shall provide this report within 30 days and include with the report a proposed schedule for providing a reanalysis or taking other action as may be needed to show compliance with § 50.46 requirements. The affected applicant or holder shall propose immediate steps to demonstrate compliance or bring plant design into compliance with § 50.46 requirements."
+    },
+    {
+     "cite": "10 CFR 50.46(b)(1)",
+     "text": "(b)(1) Peak cladding temperature. The calculated maximum fuel element cladding temperature shall not exceed 2200 °F."
+    }
+   ]
+  },
+  {
+   "question": "How long is a combined license valid?",
+   "answer": "Up to 40 years, counted from the date the Commission finds that acceptance criteria are met, or allows operation during an interim period.",
+   "cite": "10 CFR 52.104",
+   "searches": [
+    {
+     "query": "How long is a combined license valid?",
+     "results": [
+      {
+       "cite": "10 CFR 52.55",
+       "head": "§ 52.55 Duration of certification."
+      },
+      {
+       "cite": "10 CFR 52.147",
+       "head": "§ 52.147 Duration of design approval."
+      },
+      {
+       "cite": "10 CFR 52.26",
+       "head": "§ 52.26 Duration of permit."
+      },
+      {
+       "cite": "10 CFR Part 52, Appendix F to Part 52",
+       "head": "Appendix F to Part 52—Design Certification Rule for the APR1400 Design"
+      },
+      {
+       "cite": "10 CFR 52.25",
+       "head": "§ 52.25 Extent of activities permitted."
+      },
+      {
+       "cite": "10 CFR Part 50, Appendix C to Part 50",
+       "head": "Appendix C to Part 50—A Guide for the Financial Data and Related Information Required To Establish Financial Qualifications for Construction Permits and Combined Licenses"
+      },
+      {
+       "cite": "10 CFR 50.55a",
+       "head": "§ 50.55a Codes and standards."
+      },
+      {
+       "cite": "10 CFR Part 52, Appendix G to Part 52",
+       "head": "Appendix G to Part 52—Design Certification Rule for NuScale"
+      }
+     ]
+    },
+    {
+     "query": "duration of combined license",
+     "results": [
+      {
+       "cite": "10 CFR 52.104",
+       "head": "§ 52.104 Duration of combined license."
+      },
+      {
+       "cite": "10 CFR 52.147",
+       "head": "§ 52.147 Duration of design approval."
+      },
+      {
+       "cite": "10 CFR 52.26",
+       "head": "§ 52.26 Duration of permit."
+      },
+      {
+       "cite": "10 CFR 52.55",
+       "head": "§ 52.55 Duration of certification."
+      },
+      {
+       "cite": "10 CFR 52.61",
+       "head": "§ 52.61 Duration of renewal."
+      },
+      {
+       "cite": "10 CFR 52.33",
+       "head": "§ 52.33 Duration of renewal."
+      },
+      {
+       "cite": "10 CFR 52.181",
+       "head": "§ 52.181 Duration of renewal."
+      },
+      {
+       "cite": "10 CFR 52.173",
+       "head": "§ 52.173 Duration of manufacturing license."
+      }
+     ]
+    }
+   ],
+   "hit": 0,
+   "source": [
+    {
+     "cite": "10 CFR 52.104",
+     "text": "A combined license is issued for a specified period not to exceed 40 years from the date on which the Commission makes a finding that acceptance criteria are met under § 52.103(g) or allowing operation during an interim period under the combined license under § 52.103(c)."
+    }
+   ]
+  },
+  {
+   "question": "What is the maximum enrichment allowed for a spent fuel shipping cask?",
+   "notfound": true,
+   "answer": "Not found in 10 CFR Parts 20, 50 and 52. For a cask in the spent fuel pool, the closest rule points to Parts 71 and 72 and the cask's Certificate of Compliance, which aren't indexed.",
+   "cite": "10 CFR 50.68(c)(2)",
+   "searches": [
+    {
+     "query": "What is the maximum enrichment allowed for a spent fuel shipping cask?",
+     "results": [
+      {
+       "cite": "10 CFR 50.68",
+       "head": "§ 50.68 Criticality accident requirements."
+      },
+      {
+       "cite": "10 CFR 50.64",
+       "head": "§ 50.64 Limitations on the use of highly enriched uranium (HEU) in domestic non-power reactors."
+      },
+      {
+       "cite": "10 CFR 20.1003",
+       "head": "§ 20.1003 Definitions."
+      },
+      {
+       "cite": "10 CFR Part 50, Appendix F to Part 50",
+       "head": "Appendix F to Part 50—Policy Relating to the Siting of Fuel Reprocessing Plants and Related Waste Management Facilities"
+      },
+      {
+       "cite": "10 CFR 50.64",
+       "head": "§ 50.64 Limitations on the use of highly enriched uranium (HEU) in domestic non-power reactors."
+      },
+      {
+       "cite": "10 CFR 50.155",
+       "head": "§ 50.155 Mitigation of beyond-design-basis events."
+      },
+      {
+       "cite": "10 CFR 50.155",
+       "head": "§ 50.155 Mitigation of beyond-design-basis events."
+      },
+      {
+       "cite": "10 CFR Part 50, Appendix K to Part 50",
+       "head": "Appendix K to Part 50—ECCS Evaluation Models"
+      }
+     ]
+    }
+   ],
+   "hit": 0,
+   "source": [
+    {
+     "cite": "10 CFR 50.68(b)(4)",
+     "text": "(4) If no credit for soluble boron is taken, the k-effective of the spent fuel storage racks loaded with fuel of the maximum fuel assembly reactivity must not exceed 0.95, at a 95 percent probability, 95 percent confidence level, if flooded with unborated water. If credit is taken for soluble boron, the k-effective of the spent fuel storage racks loaded with fuel of the maximum fuel assembly reactivity must not exceed 0.95, at a 95 percent probability, 95 percent confidence level, if flooded with borated water, and the k-effective must remain below 1.0 (subcritical), at a 95 percent probability, 95 percent confidence level, if flooded with unborated water."
+    },
+    {
+     "cite": "10 CFR 50.68(b)(5)",
+     "text": "(5) The quantity of SNM, other than nuclear fuel stored onsite, is less than the quantity necessary for a critical mass."
+    },
+    {
+     "cite": "10 CFR 50.68(b)(6)",
+     "text": "(6) Radiation monitors are provided in storage and associated handling areas when fuel is present to detect excessive radiation levels and to initiate appropriate safety actions."
+    },
+    {
+     "cite": "10 CFR 50.68(b)(7)",
+     "text": "(7) The maximum nominal U-235 enrichment of the fresh fuel assemblies is limited to five (5.0) percent by weight."
+    },
+    {
+     "cite": "10 CFR 50.68(b)(8)",
+     "text": "(8) The FSAR is amended no later than the next update which § 50.71(e) of this part requires, indicating that the licensee has chosen to comply with § 50.68(b)."
+    },
+    {
+     "cite": "10 CFR 50.68(c)",
+     "text": "(c) While a spent fuel transportation package approved under Part 71 of this chapter or spent fuel storage cask approved under Part 72 of this chapter is in the spent fuel pool:"
+    },
+    {
+     "cite": "10 CFR 50.68(c)(1)",
+     "text": "(1) The requirements in § 50.68(b) do not apply to the fuel located within that package or cask; and"
+    },
+    {
+     "cite": "10 CFR 50.68(c)(2)",
+     "text": "(2) The requirements in Part 71 or 72 of this chapter, as applicable, and the requirements of the Certificate of Compliance for that package or cask, apply to the fuel within that package or cask."
+    }
+   ]
+  }
+ ]
+}
